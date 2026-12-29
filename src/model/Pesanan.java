@@ -19,6 +19,9 @@ public class Pesanan {
     public Pesanan(String id, String nama, String nik, String provider,
                    String nomor, int harga, LocalDate tanggal, String status) {
         this.id = wajibDiisi(id, "ID");
+        if (!this.id.matches("P\\d{3,}")) {
+            throw new IllegalArgumentException("Format ID salah: " + this.id);
+        }
         setNama(nama);
         setNik(nik);
         setProvider(provider);
