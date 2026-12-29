@@ -9,6 +9,9 @@
 | 5 | Hapus data | Hilang dari tabel | Berhasil |
 | 6 | Tutup lalu buka lagi | Data tetap ada | Berhasil |
 | 7 | Cari dan urutkan | Tabel sesuai | Berhasil |
+| 8 | Nama dikosongkan lalu simpan | Muncul pesan "Nama wajib diisi", data tidak tersimpan | Berhasil |
+| 9 | NIK diisi huruf | Muncul pesan "NIK harus 16 digit angka", data tidak tersimpan | Berhasil |
+| 10 | Klik hapus lalu batalkan | Data tetap ada di tabel | Berhasil |
 
 ## Code review
 | File / bagian | Masalah | Perbaikan |
