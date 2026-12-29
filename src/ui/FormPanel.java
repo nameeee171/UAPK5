@@ -23,7 +23,7 @@ class FormPanel extends JPanel {
         JPanel p = Gaya.halaman("Form Pesanan");
         JPanel f = new JPanel(new GridLayout(0, 2, 10, 10));
         f.setOpaque(false);
-        String[] label = {"Nama pemesan", "NIK (16 digit)", "Provider", "Nomor (08...)", "Harga (Rp)", "Status"};
+        String[] label = {"Nama pemesan", "NIK (16 digit)", "Provider", "Nomor (08...)", "Harga (Rp, angka saja)", "Status"};
         JComponent[] input = {nama, nik, provider, nomor, harga, status};
         for (int i = 0; i < label.length; i++) {
             f.add(new JLabel(label[i]));
@@ -51,6 +51,10 @@ class FormPanel extends JPanel {
 
     private void simpan(Runnable selesai) {
         try {
+            if (provider.getSelectedItem().equals("Telkomsel")
+                    && !nomor.getText().trim().matches("08(11|12|13|21|22|23|51|52|53)\\d+")) {
+                throw new IllegalArgumentException("Nomor bukan nomor Telkomsel.");
+            }
             service.simpan(new Pesanan(id == null ? service.idBaru() : id, nama.getText(), nik.getText(),
                     (String) provider.getSelectedItem(), nomor.getText(),
                     Integer.parseInt(harga.getText().trim()), tanggal, (String) status.getSelectedItem()));

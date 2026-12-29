@@ -17,3 +17,7 @@
 | File / bagian | Masalah | Perbaikan |
 |---------------|---------|-----------|
 | Pesanan.java (ID) | Format ID tidak dicek, bisa membuat idBaru() error | Validasi ID: huruf P diikuti minimal 3 angka |
+| DaftarPanel.java (Harga) | Harga di tabel belum berformat Rupiah | Harga ditampilkan dengan format Rp |
+| DaftarPanel.java (Kolom NIK) | NIK terpotong jadi "..." | Kolom NIK dilebarkan |
+| FormPanel.java (Provider dan Nomor) | Nomor bisa tidak sesuai provider | Awalan nomor Telkomsel dicek sebelum disimpan |
+| FormPanel.java (Harga) | Format pengisian harga kurang jelas | Label diperjelas: angka saja |

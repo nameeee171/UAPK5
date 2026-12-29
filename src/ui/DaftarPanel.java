@@ -39,6 +39,7 @@ class DaftarPanel extends JPanel {
         p.add(bawah, BorderLayout.SOUTH);
         add(p);
         tabel.setRowHeight(26);
+        tabel.getColumnModel().getColumn(2).setPreferredWidth(160);
         tabel.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         urut.addActionListener(e -> muat());
         cari.getDocument().addDocumentListener(new DocumentListener() {
@@ -53,7 +54,7 @@ class DaftarPanel extends JPanel {
         model.setRowCount(0);
         for (Pesanan p : tampil) {
             model.addRow(new Object[]{p.getId(), p.getNama(), p.getNik(), p.getProvider(),
-                    p.getNomor(), p.getHarga(), p.getTanggal(), p.getStatus()});
+                    p.getNomor(), String.format("Rp%,d", p.getHarga()), p.getTanggal(), p.getStatus()});
         }
     }
 
